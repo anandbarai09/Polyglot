@@ -1,0 +1,44 @@
+entrypoint = "main.py"
+modules = ["python-3.11"]
+run = "python3 main.py download-files; python3 main.py start"
+
+[nix]
+channel = "stable-24_05"
+
+[unitTest]
+language = "python3"
+
+[gitHubImport]
+requiredFiles = [".replit", "replit.nix"]
+
+[deployment]
+run = ["python3", "main.py", "start"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 34015
+externalPort = 3000
+
+[[ports]]
+localPort = 34789
+externalPort = 3003
+
+[[ports]]
+localPort = 43915
+externalPort = 3002
+
+[[ports]]
+localPort = 44779
+externalPort = 4200
+
+[[ports]]
+localPort = 47551
+externalPort = 3001
+
+[[ports]]
+localPort = 58523
+externalPort = 5000
